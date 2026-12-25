@@ -1,6 +1,3 @@
-<p align="center">
-  <img src="logo/logo_sem_fundo.png" alt="Sintegra Logo" width="220" />
-</p>
 
 # Sintegra
 
