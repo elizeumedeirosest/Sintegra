@@ -1,0 +1,15 @@
+Package: sintegra
+Title: Laboratorio de Geracao e Simulacao de Dados Sinteticos
+Version: 0.0.0.9000
+Authors@R: 
+    person("Elize", role = c("aut", "cre"))
+Description: Ecossistema estatistico para geracao, simulacao e validacao
+    de dados sinteticos com transparencia, fundamentacao teorica e
+    reprodutibilidade.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.0
+Suggests: 
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3

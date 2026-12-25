@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sintegra</title>
+  <meta name="description" content="O Sintegra é um laboratório open source e gerador de dados sintéticos com rigor estatístico." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#inicio" class="brand" aria-label="Sintegra Início">
+        <img src="assets/logo_sem_fundo.png" alt="Logo Sintegra" class="brand-logo" />
+      </a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#sobre">Sobre</a>
+        <a href="#pilares">Pilares</a>
+        <a href="#motor">Motor em R</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="https://github.com" target="_blank" rel="noopener" class="nav-cta">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero com a Logo -->
+    <section id="inicio" class="hero">
+      <div class="container hero-center reveal">
+        <img src="assets/logo_sem_fundo.png" alt="Sintegra" class="hero-logo" />
+      </div>
+    </section>
+
+    <!-- Seção 2: Apresentação -->
+    <section id="sobre" class="section section-alt">
+      <div class="container intro-box reveal">
+        <h1 class="intro-question">Sin-tético?</h1>
+        <p class="intro-answer">
+          O Sintegra é um laboratório open source e gerador de dados sintéticos com rigor estatístico.
+        </p>
+      </div>
+    </section>
+
+    <!-- Seção 3: Dois Pilares -->
+    <section id="pilares" class="section">
+      <div class="container">
+        <h2 class="section-title reveal">Pilares do Sintegra</h2>
+        <div class="pillars-two">
+          <div class="pillar-pill reveal">
+            <span class="pillar-num">01</span>
+            <h3>Transparência Estatística</h3>
+          </div>
+          <div class="pillar-pill reveal">
+            <span class="pillar-num">02</span>
+            <h3>Reprodutibilidade Open Source</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção 4: O que há por trás do Sintegra -->
+    <section id="motor" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title">O que há por trás do Sintegra</h2>
+          <p class="section-lead">
+            O núcleo do projeto é um gerador de dados desenvolvido na linguagem de programação R, estruturado em torno de duas mecânicas complementares.
+          </p>
+        </div>
+
+        <div class="mechanics-grid">
+          <article class="mechanic-card reveal">
+            <h3>Abordagem Probabilística</h3>
+            <p>
+              Permite definir manualmente parâmetros de distribuições teóricas como Normal, Gamma, Beta, Weibull, Poisson e Binomial, ou estimar esses valores diretamente a partir de uma base de referência.
+            </p>
+          </article>
+
+          <article class="mechanic-card reveal">
+            <h3>Abordagem Empírica</h3>
+            <p>
+              Utiliza reamostragem por Bootstrap e estimadores de densidade por Kernel para reproduzir o comportamento observado nos dados originais sem impor uma família teórica rígida.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção 5: Catálogo em Lista -->
+    <section id="catalogo" class="section">
+      <div class="container">
+        <div class="catalog-top reveal">
+          <h2 class="section-title">Versões sintéticas dos datasets</h2>
+
+          <div class="filter-group" role="group" aria-label="Filtrar por método">
+            <button class="filter-btn active" data-filter="todos" type="button">Todos</button>
+            <button class="filter-btn" data-filter="parametrico" type="button">Paramétrico</button>
+            <button class="filter-btn" data-filter="empirico" type="button">Empírico</button>
+          </div>
+        </div>
+
+        <ul class="catalog-list">
+          <li class="dataset-row reveal" data-method="empirico">
+            <div class="row-main">
+              <h3>Palmer Penguins</h3>
+              <span class="badge-method">Empírico KDE</span>
+            </div>
+            <div class="row-metrics">
+              <span><strong>344</strong> observações</span>
+              <span><strong>8</strong> variáveis</span>
+            </div>
+          </li>
+
+          <li class="dataset-row reveal" data-method="parametrico">
+            <div class="row-main">
+              <h3>Iris</h3>
+              <span class="badge-method">Paramétrico</span>
+            </div>
+            <div class="row-metrics">
+              <span><strong>150</strong> observações</span>
+              <span><strong>5</strong> variáveis</span>
+            </div>
+          </li>
+
+          <li class="dataset-row reveal" data-method="empirico">
+            <div class="row-main">
+              <h3>Mtcars</h3>
+              <span class="badge-method">Empírico KDE</span>
+            </div>
+            <div class="row-metrics">
+              <span><strong>32</strong> observações</span>
+              <span><strong>11</strong> variáveis</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <strong>Sintegra</strong>
+      <span>Licença MIT</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
