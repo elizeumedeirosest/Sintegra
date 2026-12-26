@@ -32,12 +32,11 @@ sintegra_comparar <- function(real, ..., n = nrow(real), semente = NULL) {
   entradas <- list(...)
 
   if (length(entradas) == 0L) {
-    metodos_padrao <- c("parametrico", "empirico_kde", "empirico_bootstrap")
-    bases <- stats::setNames(
-      lapply(metodos_padrao, function(m) {
-        sintegra_sintetizar(real, n = n, metodo = m, semente = semente)
-      }),
-      metodos_padrao
+    bases <- list(
+      parametrico = sintegra_parametrico(real, n = n, semente = semente),
+      empirico_kde = sintegra_empirico(real, n = n, metodo = "kde", semente = semente),
+      empirico_bootstrap = sintegra_empirico(real, n = n, metodo = "bootstrap", semente = semente),
+      copula = sintegra_copula(real, n = n, marginal = "empirica", semente = semente)
     )
   } else if (length(entradas) == 1L && is.list(entradas[[1L]]) && !is.data.frame(entradas[[1L]])) {
     bases <- entradas[[1L]]
