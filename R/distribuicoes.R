@@ -27,14 +27,21 @@ definicao_variaveis <- function(...) {
 
 #' @export
 print.sintegra_definicao <- function(x, ...) {
-  cat("<sintegra_definicao:", length(x), "variáveis>\n")
+  .print_titulo("SINTEGRA — DEFINIÇÃO DE VARIÁVEIS")
+  cat(sprintf("  Total de variáveis especificadas: %d\n\n", length(x)))
+  .print_topico("ESPECIFICAÇÃO DAS DISTRIBUIÇÕES")
+  cat("  ──────────────────────────────────────────────────────────────────────────\n")
+  cat(sprintf("  %-22s  %-18s  %s\n", "Variável", "Distribuição", "Parâmetros"))
+  cat("  ──────────────────────────────────────────────────────────────────────────\n")
   for (nm in names(x)) {
     d <- x[[nm]]
     params_txt <- paste(names(d$params), unlist(lapply(d$params, function(v) {
       if (length(v) > 3) paste0("[", length(v), " itens]") else paste(v, collapse = ", ")
     })), sep = " = ", collapse = ", ")
-    cat(sprintf("  - %s: %s (%s)\n", nm, d$tipo, params_txt))
+    cat(sprintf("  %-22s  %-18s  %s\n", nm, d$tipo, params_txt))
   }
+  cat("  ──────────────────────────────────────────────────────────────────────────\n\n")
+  .print_rodape()
   invisible(x)
 }
 
