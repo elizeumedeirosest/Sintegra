@@ -30,3 +30,25 @@ const observer = new IntersectionObserver(
 );
 
 document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+// Navbar inteligente: esconde ao descer, mostra ao subir ou ao aproximar o mouse do topo
+const topbar = document.querySelector('.topbar');
+let lastScrollY = window.scrollY;
+
+if (topbar) {
+  window.addEventListener('scroll', () => {
+    const currentScrollY = window.scrollY;
+    if (currentScrollY > lastScrollY && currentScrollY > 80) {
+      topbar.classList.add('topbar--hidden');
+    } else {
+      topbar.classList.remove('topbar--hidden');
+    }
+    lastScrollY = currentScrollY;
+  }, { passive: true });
+
+  window.addEventListener('mousemove', (e) => {
+    if (e.clientY <= 80) {
+      topbar.classList.remove('topbar--hidden');
+    }
+  }, { passive: true });
+}
