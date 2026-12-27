@@ -2,7 +2,7 @@ Package: sintegra
 Title: Laboratorio de Geracao e Simulacao de Dados Sinteticos
 Version: 0.0.0.9000
 Authors@R: 
-    person("Elize", role = c("aut", "cre"))
+    person("Elizeu", "Medeiros", email = "elizeumedeirosest@gmail.com", role = c("aut", "cre"))
 Description: Ecossistema estatistico para geracao, simulacao e validacao
     de dados sinteticos com transparencia, fundamentacao teorica e
     reprodutibilidade.
